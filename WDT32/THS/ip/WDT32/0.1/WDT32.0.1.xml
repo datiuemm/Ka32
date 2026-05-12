@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ipxact:component xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:kactus2="http://kactus2.cs.tut.fi" xsi:schemaLocation="http://www.accellera.org/XMLSchema/IPXACT/1685-2014 http://www.accellera.org/XMLSchema/IPXACT/1685-2014/index.xsd">
+	<ipxact:vendor>THS</ipxact:vendor>
+	<ipxact:library>ip</ipxact:library>
+	<ipxact:name>WDT32</ipxact:name>
+	<ipxact:version>0.1</ipxact:version>
+	<ipxact:addressSpaces>
+		<ipxact:addressSpace>
+			<ipxact:name>addr</ipxact:name>
+			<ipxact:range>32</ipxact:range>
+			<ipxact:width>32</ipxact:width>
+		</ipxact:addressSpace>
+	</ipxact:addressSpaces>
+	<ipxact:memoryMaps>
+		<ipxact:memoryMap>
+			<ipxact:name>default_map</ipxact:name>
+			<ipxact:displayName>default_map</ipxact:displayName>
+			<ipxact:description>default_map</ipxact:description>
+			<ipxact:addressBlock>
+				<ipxact:name>WDT_reg</ipxact:name>
+				<ipxact:baseAddress>'h0</ipxact:baseAddress>
+				<ipxact:range>32</ipxact:range>
+				<ipxact:width>32</ipxact:width>
+				<ipxact:usage>register</ipxact:usage>
+				<ipxact:register>
+					<ipxact:name>CTL</ipxact:name>
+					<ipxact:description>Enable WDT</ipxact:description>
+					<ipxact:addressOffset>'h0</ipxact:addressOffset>
+					<ipxact:size>32</ipxact:size>
+					<ipxact:field>
+						<ipxact:name>EN</ipxact:name>
+						<ipxact:description>EN = 1, WDT is enable</ipxact:description>
+						<ipxact:bitOffset>0</ipxact:bitOffset>
+						<ipxact:resets>
+							<ipxact:reset resetTypeRef="SWRST">
+								<ipxact:value>0</ipxact:value>
+								<ipxact:mask>1</ipxact:mask>
+							</ipxact:reset>
+						</ipxact:resets>
+						<ipxact:bitWidth>1</ipxact:bitWidth>
+						<ipxact:access>read-write</ipxact:access>
+					</ipxact:field>
+					<ipxact:field>
+						<ipxact:name>PWD</ipxact:name>
+						<ipxact:description>Write down password</ipxact:description>
+						<ipxact:bitOffset>15</ipxact:bitOffset>
+						<ipxact:resets>
+							<ipxact:reset resetTypeRef="SWRST">
+								<ipxact:value>0</ipxact:value>
+								<ipxact:mask>1</ipxact:mask>
+							</ipxact:reset>
+						</ipxact:resets>
+						<ipxact:bitWidth>8</ipxact:bitWidth>
+						<ipxact:access>read-write</ipxact:access>
+					</ipxact:field>
+					<ipxact:field>
+						<ipxact:name>FEED</ipxact:name>
+						<ipxact:description>Feed or not</ipxact:description>
+						<ipxact:bitOffset>31</ipxact:bitOffset>
+						<ipxact:resets>
+							<ipxact:reset resetTypeRef="SWRST">
+								<ipxact:value>0</ipxact:value>
+								<ipxact:mask>1</ipxact:mask>
+							</ipxact:reset>
+						</ipxact:resets>
+						<ipxact:bitWidth>1</ipxact:bitWidth>
+						<ipxact:access>read-write</ipxact:access>
+					</ipxact:field>
+				</ipxact:register>
+				<ipxact:register>
+					<ipxact:name>CFG2_B</ipxact:name>
+					<ipxact:addressOffset>'h10</ipxact:addressOffset>
+					<ipxact:size>32</ipxact:size>
+					<ipxact:field>
+						<ipxact:name>PWD_MODE</ipxact:name>
+						<ipxact:description>Choose password mode</ipxact:description>
+						<ipxact:bitOffset>0</ipxact:bitOffset>
+						<ipxact:resets>
+							<ipxact:reset resetTypeRef="SWRST">
+								<ipxact:value>0</ipxact:value>
+								<ipxact:mask>1</ipxact:mask>
+							</ipxact:reset>
+						</ipxact:resets>
+						<ipxact:bitWidth>2</ipxact:bitWidth>
+						<ipxact:access>read-write</ipxact:access>
+					</ipxact:field>
+					<ipxact:field>
+						<ipxact:name>CLK_DIV</ipxact:name>
+						<ipxact:description>Choose clock divder mode</ipxact:description>
+						<ipxact:bitOffset>3</ipxact:bitOffset>
+						<ipxact:resets>
+							<ipxact:reset resetTypeRef="SWRST">
+								<ipxact:value>0</ipxact:value>
+								<ipxact:mask>1</ipxact:mask>
+							</ipxact:reset>
+						</ipxact:resets>
+						<ipxact:bitWidth>2</ipxact:bitWidth>
+						<ipxact:access>read-write</ipxact:access>
+					</ipxact:field>
+				</ipxact:register>
+				<ipxact:register>
+					<ipxact:name>CFG1_B</ipxact:name>
+					<ipxact:addressOffset>'hc</ipxact:addressOffset>
+					<ipxact:size>32</ipxact:size>
+					<ipxact:field>
+						<ipxact:name>RL_VL</ipxact:name>
+						<ipxact:description>New reload value</ipxact:description>
+						<ipxact:bitOffset>0</ipxact:bitOffset>
+						<ipxact:resets>
+							<ipxact:reset resetTypeRef="SWRST">
+								<ipxact:value>0</ipxact:value>
+								<ipxact:mask>1</ipxact:mask>
+							</ipxact:reset>
+						</ipxact:resets>
+						<ipxact:bitWidth>32</ipxact:bitWidth>
+						<ipxact:access>read-write</ipxact:access>
+					</ipxact:field>
+				</ipxact:register>
+				<ipxact:register>
+					<ipxact:name>CFG2_A</ipxact:name>
+					<ipxact:description>Reflection of CFG2_B after EN = 1 again
+</ipxact:description>
+					<ipxact:addressOffset>'h8</ipxact:addressOffset>
+					<ipxact:size>32</ipxact:size>
+					<ipxact:field>
+						<ipxact:name>PWD_MODE</ipxact:name>
+						<ipxact:description>Choose password mode</ipxact:description>
+						<ipxact:bitOffset>0</ipxact:bitOffset>
+						<ipxact:resets>
+							<ipxact:reset resetTypeRef="SWRST">
+								<ipxact:value>0</ipxact:value>
+								<ipxact:mask>1</ipxact:mask>
+							</ipxact:reset>
+						</ipxact:resets>
+						<ipxact:bitWidth>2</ipxact:bitWidth>
+						<ipxact:access>read-only</ipxact:access>
+					</ipxact:field>
+					<ipxact:field>
+						<ipxact:name>CLK_DIV</ipxact:name>
+						<ipxact:description>Choose clock divder mode</ipxact:description>
+						<ipxact:bitOffset>3</ipxact:bitOffset>
+						<ipxact:resets>
+							<ipxact:reset resetTypeRef="SWRST">
+								<ipxact:value>0</ipxact:value>
+								<ipxact:mask>1</ipxact:mask>
+							</ipxact:reset>
+						</ipxact:resets>
+						<ipxact:bitWidth>2</ipxact:bitWidth>
+						<ipxact:access>read-only</ipxact:access>
+					</ipxact:field>
+				</ipxact:register>
+				<ipxact:register>
+					<ipxact:name>CFG1_A</ipxact:name>
+					<ipxact:description>Reflection of CFG1_B after EN = 1 again
+</ipxact:description>
+					<ipxact:addressOffset>'h4</ipxact:addressOffset>
+					<ipxact:size>32</ipxact:size>
+					<ipxact:field>
+						<ipxact:name>RL_VL</ipxact:name>
+						<ipxact:description>Reflection of new reload value for WDT</ipxact:description>
+						<ipxact:bitOffset>0</ipxact:bitOffset>
+						<ipxact:resets>
+							<ipxact:reset resetTypeRef="SWRST">
+								<ipxact:value>1</ipxact:value>
+								<ipxact:mask>1</ipxact:mask>
+							</ipxact:reset>
+						</ipxact:resets>
+						<ipxact:bitWidth>32</ipxact:bitWidth>
+						<ipxact:access>read-only</ipxact:access>
+					</ipxact:field>
+				</ipxact:register>
+				<ipxact:register>
+					<ipxact:name>STAT1</ipxact:name>
+					<ipxact:addressOffset>'h14</ipxact:addressOffset>
+					<ipxact:size>32</ipxact:size>
+					<ipxact:field>
+						<ipxact:name>CUR_TIME</ipxact:name>
+						<ipxact:description>Reflect current timer of WDT Timer</ipxact:description>
+						<ipxact:bitOffset>0</ipxact:bitOffset>
+						<ipxact:resets>
+							<ipxact:reset resetTypeRef="SWRST">
+								<ipxact:value>0</ipxact:value>
+								<ipxact:mask>1</ipxact:mask>
+							</ipxact:reset>
+						</ipxact:resets>
+						<ipxact:bitWidth>32</ipxact:bitWidth>
+						<ipxact:access>read-only</ipxact:access>
+					</ipxact:field>
+				</ipxact:register>
+				<ipxact:register>
+					<ipxact:name>STAT2</ipxact:name>
+					<ipxact:addressOffset>'h18</ipxact:addressOffset>
+					<ipxact:size>32</ipxact:size>
+					<ipxact:field>
+						<ipxact:name>RUNNING</ipxact:name>
+						<ipxact:description>Check if WDT is running or not</ipxact:description>
+						<ipxact:bitOffset>0</ipxact:bitOffset>
+						<ipxact:bitWidth>1</ipxact:bitWidth>
+						<ipxact:access>read-only</ipxact:access>
+					</ipxact:field>
+					<ipxact:field>
+						<ipxact:name>OE</ipxact:name>
+						<ipxact:description>Overflow Error</ipxact:description>
+						<ipxact:bitOffset>3</ipxact:bitOffset>
+						<ipxact:bitWidth>1</ipxact:bitWidth>
+						<ipxact:access>read-only</ipxact:access>
+					</ipxact:field>
+					<ipxact:field>
+						<ipxact:name>AE</ipxact:name>
+						<ipxact:description>Access Error</ipxact:description>
+						<ipxact:bitOffset>7</ipxact:bitOffset>
+						<ipxact:bitWidth>1</ipxact:bitWidth>
+						<ipxact:access>read-only</ipxact:access>
+					</ipxact:field>
+					<ipxact:field>
+						<ipxact:name>Combined</ipxact:name>
+						<ipxact:description>OR AE &amp; OE</ipxact:description>
+						<ipxact:bitOffset>11</ipxact:bitOffset>
+						<ipxact:bitWidth>1</ipxact:bitWidth>
+						<ipxact:access>read-only</ipxact:access>
+					</ipxact:field>
+					<ipxact:field>
+						<ipxact:name>BIST_EN</ipxact:name>
+						<ipxact:description>BIST Enable</ipxact:description>
+						<ipxact:bitOffset>15</ipxact:bitOffset>
+						<ipxact:resets>
+							<ipxact:reset resetTypeRef="SWRST">
+								<ipxact:value>0</ipxact:value>
+								<ipxact:mask>1</ipxact:mask>
+							</ipxact:reset>
+						</ipxact:resets>
+						<ipxact:bitWidth>1</ipxact:bitWidth>
+						<ipxact:access>read-only</ipxact:access>
+					</ipxact:field>
+					<ipxact:field>
+						<ipxact:name>BIST_DONE</ipxact:name>
+						<ipxact:description>BIST is Done</ipxact:description>
+						<ipxact:bitOffset>16</ipxact:bitOffset>
+						<ipxact:resets>
+							<ipxact:reset resetTypeRef="SWRST">
+								<ipxact:value>0</ipxact:value>
+								<ipxact:mask>1</ipxact:mask>
+							</ipxact:reset>
+						</ipxact:resets>
+						<ipxact:bitWidth>1</ipxact:bitWidth>
+						<ipxact:access>read-only</ipxact:access>
+					</ipxact:field>
+					<ipxact:field>
+						<ipxact:name>BIST_PASS</ipxact:name>
+						<ipxact:description>BIST is passed</ipxact:description>
+						<ipxact:bitOffset>17</ipxact:bitOffset>
+						<ipxact:resets>
+							<ipxact:reset resetTypeRef="SWRST">
+								<ipxact:value>0</ipxact:value>
+								<ipxact:mask>1</ipxact:mask>
+							</ipxact:reset>
+						</ipxact:resets>
+						<ipxact:bitWidth>1</ipxact:bitWidth>
+						<ipxact:access>read-only</ipxact:access>
+					</ipxact:field>
+				</ipxact:register>
+			</ipxact:addressBlock>
+		</ipxact:memoryMap>
+	</ipxact:memoryMaps>
+	<ipxact:fileSets>
+		<ipxact:fileSet>
+			<ipxact:name>fileSet</ipxact:name>
+		</ipxact:fileSet>
+	</ipxact:fileSets>
+	<ipxact:resetTypes>
+		<ipxact:resetType>
+			<ipxact:name>SWRST</ipxact:name>
+			<ipxact:displayName>Software Reset</ipxact:displayName>
+			<ipxact:description>rst_n, only reset if reset = 0</ipxact:description>
+		</ipxact:resetType>
+	</ipxact:resetTypes>
+	<ipxact:vendorExtensions>
+		<kactus2:author>datiuemm</kactus2:author>
+		<kactus2:version>3,14,0,0</kactus2:version>
+		<kactus2:kts_attributes>
+			<kactus2:kts_productHier>IP</kactus2:kts_productHier>
+			<kactus2:kts_implementation>HW</kactus2:kts_implementation>
+			<kactus2:kts_firmness>Mutable</kactus2:kts_firmness>
+		</kactus2:kts_attributes>
+	</ipxact:vendorExtensions>
+</ipxact:component>

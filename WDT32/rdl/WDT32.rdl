@@ -1,0 +1,117 @@
+addrmap WDT32__default_map {
+    name = "default_map";
+    desc = "default_map";
+    regfile {
+        reg {
+            desc = "Enable WDT";
+            regwidth = 0x20;
+            field {
+                desc = "EN = 1, WDT is enable";
+                sw = rw;
+                hw = r;
+            } EN[0:0] = 0x0;
+            field {
+                desc = "Write down password";
+                sw = rw;
+                hw = r;
+            } PWD[22:15] = 0x0;
+            field {
+                desc = "Feed or not";
+                sw = rw;
+                hw = r;
+            } FEED[31:31] = 0x0;
+        } CTL @ 0x0;
+        reg {
+            desc = "Reflection of CFG1_B after EN = 1 again
+            ";
+            regwidth = 0x20;
+            field {
+                desc = "Reflection of new reload value for WDT";
+                sw = r;
+                hw = w;
+            } RL_VL[31:0] = 0x1;
+        } CFG1_A @ 0x4;
+        reg {
+            desc = "Reflection of CFG2_B after EN = 1 again
+            ";
+            regwidth = 0x20;
+            field {
+                desc = "Choose password mode";
+                sw = r;
+                hw = w;
+            } PWD_MODE[1:0] = 0x0;
+            field {
+                desc = "Choose clock divder mode";
+                sw = r;
+                hw = w;
+            } CLK_DIV[4:3] = 0x0;
+        } CFG2_A @ 0x8;
+        reg {
+            regwidth = 0x20;
+            field {
+                desc = "New reload value";
+                sw = rw;
+                hw = r;
+            } RL_VL[31:0] = 0x0;
+        } CFG1_B @ 0xC;
+        reg {
+            regwidth = 0x20;
+            field {
+                desc = "Choose password mode";
+                sw = rw;
+                hw = r;
+            } PWD_MODE[1:0] = 0x0;
+            field {
+                desc = "Choose clock divder mode";
+                sw = rw;
+                hw = r;
+            } CLK_DIV[4:3] = 0x0;
+        } CFG2_B @ 0x10;
+        reg {
+            regwidth = 0x20;
+            field {
+                desc = "Reflect current timer of WDT Timer";
+                sw = r;
+                hw = w;
+            } CUR_TIME[31:0] = 0x0;
+        } STAT1 @ 0x14;
+        reg {
+            regwidth = 0x20;
+            field {
+                desc = "Check if WDT is running or not";
+                sw = r;
+                hw = w;
+            } RUNNING[0:0];
+            field {
+                desc = "Overflow Error";
+                sw = r;
+                hw = w;
+            } OE[3:3];
+            field {
+                desc = "Access Error";
+                sw = r;
+                hw = w;
+            } AE[7:7];
+            field {
+                desc = "OR AE & OE";
+                sw = r;
+                hw = w;
+            } Combined[11:11];
+            field {
+                desc = "BIST Enable";
+                sw = r;
+                hw = w;
+            } BIST_EN[15:15] = 0x0;
+            field {
+                desc = "BIST is Done";
+                sw = r;
+                hw = w;
+            } BIST_DONE[16:16] = 0x0;
+            field {
+                desc = "BIST is passed";
+                sw = r;
+                hw = w;
+            } BIST_PASS[17:17] = 0x0;
+        } STAT2 @ 0x18;
+    } WDT_reg @ 0x0;
+};
